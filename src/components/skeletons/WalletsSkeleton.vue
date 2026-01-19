@@ -42,7 +42,7 @@
               </div>
             </div>
 
-            <div class="mb-6 flex-grow">
+            <div class="mb-6 grow">
               <div class="h-5 w-3/4 bg-border rounded"></div>
             </div>
 

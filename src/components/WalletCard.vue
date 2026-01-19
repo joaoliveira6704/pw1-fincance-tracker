@@ -94,7 +94,7 @@ export default {
       </div>
     </div>
 
-    <div class="mb-6 flex-grow">
+    <div class="mb-6 grow">
       <h3 class="font-ProximaNova font-bold text-lg text-primary-text truncate">
         {{ wallet.name }}
       </h3>
@@ -102,8 +102,7 @@ export default {
 
     <div class="mt-auto pt-4 border-t border-border grid grid-cols-3 gap-2">
       <Button
-        variant="outline"
-        class="!px-0 !py-2 w-full flex items-center justify-center hover:!bg-stackrgreen-500 hover:!border-stackrgreen-500 hover:!text-white"
+        variant="outline-full"
         title="Depositar"
         @click.stop="movement('deposit')"
       >
@@ -111,8 +110,8 @@ export default {
       </Button>
 
       <Button
-        variant="outline"
-        class="!px-0 !py-2 w-full flex items-center justify-center hover:!bg-yellow-500 hover:!border-yellow-500 hover:!text-white"
+        variant="outline-full"
+        class="hover:bg-yellow-500! hover:border-yellow-500! hover:text-white!"
         title="Levantar"
         @click.stop="movement('withdraw')"
       >
@@ -120,8 +119,8 @@ export default {
       </Button>
 
       <Button
-        variant="outline"
-        class="!px-0 !py-2 w-full flex items-center justify-center hover:!bg-red-500 hover:!border-red-500 hover:!text-white"
+        variant="outline-full"
+        class="hover:bg-red-500! hover:border-red-500! hover:text-white!"
         title="Eliminar"
         @click.stop="deleteWallet"
       >
