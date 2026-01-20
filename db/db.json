@@ -92,7 +92,7 @@
     {
       "id": "449b95db-f0de-4f7f-9205-c69eaf037857",
       "name": "Fundo de Emergência",
-      "balance": 60,
+      "balance": 0,
       "color": "#e04daa",
       "userId": "1",
       "isArchived": false
@@ -109,7 +109,7 @@
     {
       "id": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
       "name": "teste",
-      "balance": 10,
+      "balance": 0,
       "color": "#3dff7b",
       "userId": "1",
       "isArchived": false
@@ -238,6 +238,146 @@
       "categoryId": "4",
       "walletId": 1,
       "description": "Teste\n"
+    },
+    {
+      "id": "aa14d8a2-35d5-4f2d-9281-0aa7135daae4",
+      "userId": "1",
+      "name": "Teste",
+      "date": "2026-01-20",
+      "amount": 123,
+      "categoryId": "4",
+      "walletId": 1,
+      "description": "Teste"
+    },
+    {
+      "id": "524d1c2b-8c24-418c-a3cd-4caa09b9ffd6",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-21",
+      "amount": 123,
+      "categoryId": "4",
+      "walletId": 1,
+      "description": "teste"
+    },
+    {
+      "id": "0dd2640d-63f1-4d1e-ba38-7c8510278078",
+      "userId": "1",
+      "name": "123",
+      "date": "2026-01-20",
+      "amount": 60,
+      "categoryId": "1",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "c5c582fa-0110-4244-93b0-d64d3fd8cac3",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-28",
+      "amount": 60,
+      "categoryId": "2",
+      "walletId": 1,
+      "description": "teste"
+    },
+    {
+      "id": "72528e79-ca7e-4b3b-9f30-7f10c4d31cb4",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-31",
+      "amount": 123,
+      "categoryId": "4",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "7c415fcb-e856-4e05-a82a-32a7d30cdd97",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-20",
+      "amount": 111,
+      "categoryId": "2",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "05850ea1-f32d-4546-bb7b-ba3dd31bb83e",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-20",
+      "amount": 123,
+      "categoryId": "5",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "757406bf-bba9-4055-8f30-897eb834d8db",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-20",
+      "amount": 123,
+      "categoryId": "2",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "d1674f3c-9134-44df-924b-8674581de993",
+      "userId": "1",
+      "name": "testes",
+      "date": "2026-01-20",
+      "amount": 20,
+      "categoryId": "4",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "8753f216-6bf8-4f70-b69c-7e51e7dea330",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-20",
+      "amount": 123,
+      "categoryId": "2",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "6f47073c-cf4c-45f7-9fde-38ee50de55a2",
+      "userId": "1",
+      "name": "teste",
+      "date": "2026-01-20",
+      "amount": 123,
+      "categoryId": "5",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "ea0e91e0-e979-421f-a7b8-f85c26c86706",
+      "userId": "1",
+      "name": "teste123",
+      "date": "2026-01-20",
+      "amount": 50,
+      "categoryId": "3",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "1e131c51-46a1-4495-a035-e2bda13a4eac",
+      "userId": "1",
+      "name": "11111",
+      "date": "2026-01-20",
+      "amount": 90,
+      "categoryId": "4",
+      "walletId": 1,
+      "description": ""
+    },
+    {
+      "id": "16506ab4-9d7f-4602-ae16-d3d0c57d0dc6",
+      "userId": "1",
+      "name": "11111",
+      "date": "2026-01-20",
+      "amount": 140,
+      "categoryId": "5",
+      "walletId": 1,
+      "description": ""
     }
   ],
   "friends": [
@@ -326,7 +466,7 @@
     {
       "id": "d1f3",
       "userId": "1",
-      "token": "5ec80d8e-0dc3-4e35-a2f6-43e4781d072a"
+      "token": "9c8edcc2-7592-4d99-9dc4-c7495089bb17"
     },
     {
       "id": "92c6",
@@ -2106,6 +2246,249 @@
       "type": "update",
       "amount": 0,
       "date": "2026-01-16T19:05:14.113Z"
+    },
+    {
+      "id": "9d30",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-19T16:29:29.943Z"
+    },
+    {
+      "id": "bb52",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-19T16:30:02.174Z"
+    },
+    {
+      "id": "d1c5",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 60,
+      "date": "2026-01-19T16:31:00.097Z"
+    },
+    {
+      "id": "f2ed",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 60,
+      "date": "2026-01-19T16:34:03.893Z"
+    },
+    {
+      "id": "d341",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 60,
+      "date": "2026-01-19T16:34:03.902Z"
+    },
+    {
+      "id": "5193",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-19T16:36:37.827Z"
+    },
+    {
+      "id": "3607",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 123,
+      "date": "2026-01-19T16:36:37.838Z"
+    },
+    {
+      "id": "d0bc",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 111,
+      "date": "2026-01-20T14:12:52.409Z"
+    },
+    {
+      "id": "89bc",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 111,
+      "date": "2026-01-20T14:12:52.439Z"
+    },
+    {
+      "id": "26af",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-20T14:13:15.234Z"
+    },
+    {
+      "id": "6af4",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 123,
+      "date": "2026-01-20T14:13:15.248Z"
+    },
+    {
+      "id": "7ca6",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-20T14:13:49.133Z"
+    },
+    {
+      "id": "4fce",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 123,
+      "date": "2026-01-20T14:13:49.149Z"
+    },
+    {
+      "id": "c16d",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "deposit",
+      "amount": 480,
+      "date": "2026-01-20T14:20:57.596Z"
+    },
+    {
+      "id": "f43b",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 20,
+      "date": "2026-01-20T14:21:44.130Z"
+    },
+    {
+      "id": "e129",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "withdraw",
+      "amount": 20,
+      "date": "2026-01-20T14:21:44.143Z"
+    },
+    {
+      "id": "f414",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-20T14:22:33.307Z"
+    },
+    {
+      "id": "5ea5",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "withdraw",
+      "amount": 123,
+      "date": "2026-01-20T14:22:33.325Z"
+    },
+    {
+      "id": "e1c8",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 123,
+      "date": "2026-01-20T14:22:53.760Z"
+    },
+    {
+      "id": "e369",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "withdraw",
+      "amount": 123,
+      "date": "2026-01-20T14:22:53.778Z"
+    },
+    {
+      "id": "0a19",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "deposit",
+      "amount": 300,
+      "date": "2026-01-20T14:23:02.423Z"
+    },
+    {
+      "id": "acea",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 50,
+      "date": "2026-01-20T14:23:21.499Z"
+    },
+    {
+      "id": "9d06",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "withdraw",
+      "amount": 50,
+      "date": "2026-01-20T14:23:21.509Z"
+    },
+    {
+      "id": "3347",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 90,
+      "date": "2026-01-20T14:24:44.704Z"
+    },
+    {
+      "id": "5ef3",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "withdraw",
+      "amount": 90,
+      "date": "2026-01-20T14:24:44.721Z"
+    },
+    {
+      "id": "2b30",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 140,
+      "date": "2026-01-20T14:25:48.554Z"
+    },
+    {
+      "id": "60fd",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "withdraw",
+      "amount": 140,
+      "date": "2026-01-20T14:25:48.571Z"
     }
   ],
   "categories": [

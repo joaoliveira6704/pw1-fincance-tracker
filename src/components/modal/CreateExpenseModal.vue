@@ -7,6 +7,7 @@ import { PlusCircle, AlertCircle, X } from "lucide-vue-next";
 import RegisterInput from "@/components/RegisterInput.vue";
 import Button from "../Button.vue";
 import { toast, confirmAction } from "@/utils/swal";
+import { formattedIncome } from "@/utils/utils";
 
 export default {
   name: "CreateExpenseModal",
@@ -19,6 +20,10 @@ export default {
   },
   props: {
     categories: {
+      type: Array,
+      default: () => [],
+    },
+    wallets: {
       type: Array,
       default: () => [],
     },
@@ -36,9 +41,9 @@ export default {
       name: "",
       amount: "",
       description: "",
-
       categoryId: "",
-
+      selectedWalletId: null,
+      selectedWalletName: null,
       error: null,
       isSubmitted: false,
     };
@@ -72,6 +77,21 @@ export default {
   },
   methods: {
     ...mapActions(useLogStore, ["addNewLog"]),
+    getButtonClass(wallet) {
+      return this.selectedWalletId == wallet.id
+        ? "border-stackrgreen-500"
+        : "border-border";
+    },
+
+    handleWallet(wallet) {
+      if (wallet.id === this.selectedWalletId) {
+        this.selectedWalletId = null;
+        this.selectedWalletName = null;
+      } else {
+        this.selectedWalletId = wallet.id;
+        this.selectedWalletName = wallet.name;
+      }
+    },
 
     openModal() {
       this.isOpen = true;
@@ -90,6 +110,8 @@ export default {
       this.categoryId = "";
       this.date = new Date().toISOString().substr(0, 10);
       this.isSubmitted = false;
+      this.selectedWalletId = null;
+      this.selectedWalletName = null;
       this.error = null;
     },
 
@@ -104,15 +126,46 @@ export default {
       this.error = null;
 
       try {
+        const numericAmount = Number(this.amount);
+
         await this.expenseStore.addExpense(
           this.date,
           this.name,
           this.categoryId,
-          Number(this.amount),
-          this.description
+          numericAmount,
+          this.description,
         );
 
-        await this.addNewLog(getUserId(), "expense", null, "add", this.amount);
+        await this.addNewLog(
+          getUserId(),
+          "expense",
+          null,
+          "add",
+          numericAmount,
+        );
+
+        if (this.selectedWalletId) {
+          this.$emit("withdrawWallet", {
+            walletId: this.selectedWalletId,
+            amount: -numericAmount,
+            walletName: this.selectedWalletName,
+          });
+
+          await this.addNewLog(
+            getUserId(),
+            "wallet",
+            this.selectedWalletId,
+            "withdraw",
+            numericAmount,
+          );
+
+          toast.fire({
+            title: `Retiraste ${formattedIncome(numericAmount)} da carteira ${
+              this.selectedWalletName
+            }`,
+            icon: "error",
+          });
+        }
 
         this.closeModal();
 
@@ -123,10 +176,6 @@ export default {
       } catch (e) {
         console.error(e);
         this.error = "Ocorreu um erro ao criar a despesa.";
-        toast.fire({
-          icon: "error",
-          title: "Erro ao Adicionar Despesa!",
-        });
       }
     },
   },
@@ -220,6 +269,25 @@ export default {
                 placeholder="Detalhes adicionais..."
                 :class="textareaClass"
               ></textarea>
+            </div>
+            <div class="flex flex-col gap-y-1 p-2">
+              <label class="ml-1 font-Roboto text-primary-text"
+                >Retirar de Carteira (Opcional) :</label
+              >
+              <div
+                class="w-full bg-none max-h-50 overflow-auto flex flex-col gap-2"
+              >
+                <div v-for="wallet in wallets" :key="wallet.id">
+                  <button
+                    type="button"
+                    class="flex w-full border rounded-lg px-3 py-2 bg-navbar-bg"
+                    :class="getButtonClass(wallet)"
+                    @click.stop="handleWallet(wallet)"
+                  >
+                    <p>{{ wallet.name }}</p>
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div

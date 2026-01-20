@@ -9,6 +9,8 @@ import { useUsersStore } from "@/stores/userStore";
 import ProfileSkeleton from "@/components/skeletons/ProfileSkeleton.vue";
 import { toast } from "@/utils/swal";
 import ExpensesSkeleton from "@/components/skeletons/ExpensesSkeleton.vue";
+import { useWalletStore } from "@/stores/walletStore";
+import { formattedIncome } from "@/utils/utils";
 
 export default {
   data() {
@@ -26,11 +28,13 @@ export default {
     ...mapState(useCategoryStore, ["categories", "loading"]),
     ...mapState(useExpenseStore, ["expenses", "loading"]),
     ...mapState(useUsersStore, ["currentUser", "loading"]),
+    ...mapState(useWalletStore, ["wallets"]),
   },
   methods: {
     ...mapActions(useCategoryStore, ["fetchCategories"]),
     ...mapActions(useExpenseStore, ["fetchExpenses"]),
     ...mapActions(useUsersStore, ["fetchLoggedUser", "updateUserPreferences"]),
+    ...mapActions(useWalletStore, ["fetchWallets", "moveBalance"]),
 
     async handleMonthlyLimit(newVal) {
       try {
@@ -54,6 +58,17 @@ export default {
         });
       }
     },
+
+    async handleWalletMovement(withdrawObj) {
+      const wallet = this.wallets.find((w) => w.id === withdrawObj.walletId);
+      let finalAmount = 0;
+      if (wallet)
+        wallet.balance > -withdrawObj.amount
+          ? (finalAmount = withdrawObj.amount)
+          : (finalAmount = -wallet.balance);
+      console.log(finalAmount);
+      await this.moveBalance(withdrawObj.walletId, finalAmount);
+    },
   },
   async mounted() {
     this.isLoading = true;
@@ -61,6 +76,7 @@ export default {
     await this.fetchExpenses();
     await this.fetchCategories();
     await this.fetchLoggedUser();
+    await this.fetchWallets();
     this.isLoading = false;
   },
 };
@@ -78,7 +94,11 @@ export default {
           Despesas
         </h1>
 
-        <CreateExpenseModal :categories="categories" />
+        <CreateExpenseModal
+          :categories="categories"
+          :wallets="wallets"
+          @withdrawWallet="handleWalletMovement"
+        />
         <AmountSlider
           :amount="currentUser.preferences.monthlyLimit"
           @save-preferences="handleMonthlyLimit"
