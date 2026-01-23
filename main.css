@@ -204,3 +204,7 @@
     margin-right: 10px;
   }
 }
+
+.swal2-timer-progress-bar-container {
+  color: #4ddf7b;
+}

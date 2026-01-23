@@ -22,7 +22,7 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  Filler
+  Filler,
 );
 
 export default {
@@ -48,10 +48,10 @@ export default {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#212121", // bg-stackrblack
+            backgroundColor: "#212121",
             titleColor: "#ffffff",
-            bodyColor: "#9e9e9e", // stackr-grey-light
-            borderColor: "#2e2e2e", // border-gray
+            bodyColor: "#9e9e9e",
+            borderColor: "#2e2e2e",
             borderWidth: 1,
             padding: 12,
             boxPadding: 4,
@@ -83,13 +83,13 @@ export default {
             },
             border: { display: false },
           },
-          y: { display: true, min: 0 },
+          y: { display: false, min: 0 },
         },
         elements: {
           point: {
             radius: 0,
             hoverRadius: 6,
-            hoverBackgroundColor: "#212121", // stackr-black
+            hoverBackgroundColor: "#212121",
             hoverBorderWidth: 2,
             hoverBorderColor: (ctx) => ctx.dataset.borderColor,
           },
@@ -105,7 +105,7 @@ export default {
     currentMonthLabel() {
       return `Comparativo de ${this.currentDateReference.toLocaleString(
         "pt-PT",
-        { month: "long", year: "numeric" }
+        { month: "long", year: "numeric" },
       )}`;
     },
   },

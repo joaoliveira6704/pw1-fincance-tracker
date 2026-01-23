@@ -22,7 +22,7 @@
       "income": 200,
       "preferences": {
         "private": false,
-        "monthlyLimit": 3715
+        "monthlyLimit": 12577
       }
     },
     {
@@ -188,6 +188,14 @@
       "color": "#3dff7b",
       "userId": "1",
       "isArchived": false
+    },
+    {
+      "id": "e6b38506-c8a0-46c4-a89c-8446115817cb",
+      "name": "teste",
+      "balance": 145,
+      "color": "#e41131",
+      "userId": "1",
+      "isArchived": false
     }
   ],
   "expenses": [
@@ -198,7 +206,8 @@
       "name": "abc",
       "amount": 34242,
       "description": "Compras no pingo-doce",
-      "categoryId": 2
+      "categoryId": 2,
+      "category": "Transporte"
     },
     {
       "id": "9b22",
@@ -226,7 +235,8 @@
       "date": "1992-12-02",
       "amount": 2,
       "categoryId": 2,
-      "description": "efef"
+      "description": "efef",
+      "category": "Transporte"
     },
     {
       "id": "6936",
@@ -541,7 +551,7 @@
     {
       "id": "d1f3",
       "userId": "1",
-      "token": "9c8edcc2-7592-4d99-9dc4-c7495089bb17"
+      "token": "808d9db3-7ef8-4c8b-b697-9be44b22021a"
     },
     {
       "id": "92c6",
@@ -583,7 +593,13 @@
       "description": "",
       "ownerId": "1",
       "memberIds": [],
-      "contributions": []
+      "contributions": [
+        {
+          "userId": "1",
+          "amount": 2,
+          "timestamp": "2026-01-23T20:04:56.042Z"
+        }
+      ]
     }
   ],
   "logs": [
@@ -2573,6 +2589,87 @@
       "type": "edit",
       "amount": 0,
       "date": "2026-01-23T15:03:06.261Z"
+    },
+    {
+      "id": "f41b",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "e6b38506-c8a0-46c4-a89c-8446115817cb",
+      "type": "create",
+      "amount": 123,
+      "date": "2026-01-23T16:59:54.020Z"
+    },
+    {
+      "id": "c4b3",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "e6b38506-c8a0-46c4-a89c-8446115817cb",
+      "type": "deposit",
+      "amount": 22,
+      "date": "2026-01-23T16:59:58.486Z"
+    },
+    {
+      "id": "4404",
+      "userId": "1",
+      "category": "objective",
+      "typeId": "20817098-ac03-4c48-980b-b33727227b5b",
+      "type": "contribute",
+      "amount": 2,
+      "date": "2026-01-23T20:04:56.080Z"
+    },
+    {
+      "id": "64a2",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "ae60",
+      "type": "update",
+      "amount": 34242,
+      "date": "2026-01-23T20:05:09.264Z"
+    },
+    {
+      "id": "c46e",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "1c8b",
+      "type": "update",
+      "amount": 2,
+      "date": "2026-01-23T20:05:17.459Z"
+    },
+    {
+      "id": "93bb",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "ae60",
+      "type": "update",
+      "amount": 34242,
+      "date": "2026-01-23T20:05:27.754Z"
+    },
+    {
+      "id": "0b5f",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "9b22",
+      "type": "update",
+      "amount": 12,
+      "date": "2026-01-23T20:05:35.214Z"
+    },
+    {
+      "id": "1e9f",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "ae60",
+      "type": "update",
+      "amount": 34242,
+      "date": "2026-01-23T20:05:49.097Z"
+    },
+    {
+      "id": "8d6f",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "ae60",
+      "type": "update",
+      "amount": 34242,
+      "date": "2026-01-23T20:08:45.103Z"
     }
   ],
   "categories": [
