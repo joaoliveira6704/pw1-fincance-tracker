@@ -86,6 +86,81 @@
         "currency": "EUR",
         "theme": "light"
       }
+    },
+    {
+      "id": "9b58",
+      "firstName": "João",
+      "lastName": "Oliveira",
+      "username": "joao",
+      "password": "$2b$10$eheDOOm1hRjzgfDBCiMw9edl7IRKFoSYTQjiNy0QDn.fIbifmBuCC",
+      "email": "teste@teste.com",
+      "createdAt": "2026-01-23",
+      "isAdmin": false,
+      "income": 0,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 0
+      }
+    },
+    {
+      "id": "df33",
+      "firstName": "João",
+      "lastName": "Oliveira",
+      "username": "joao",
+      "password": "$2b$10$/OANCITnxmRhnaPzX8tguuHEVQDLWsRqoYRCu2nRh0A7nQNlWJd9C",
+      "email": "teste@teste.com",
+      "createdAt": "2026-01-23",
+      "isAdmin": false,
+      "income": 0,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 0
+      }
+    },
+    {
+      "id": "aaf3",
+      "firstName": "João",
+      "lastName": "Oliveira",
+      "username": "joao",
+      "password": "$2b$10$2XgT7PfncLT5fsZXf.kOROLx5jT6sFS3WdfeFUIgPYLHEgoqc4mxW",
+      "email": "teste@teste.com",
+      "createdAt": "2026-01-23",
+      "isAdmin": false,
+      "income": 0,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 0
+      }
+    },
+    {
+      "id": "0406",
+      "firstName": "João",
+      "lastName": "Oliveira",
+      "username": "joao",
+      "password": "$2b$10$oFHTFCwPhDPees1DdrHlvuJUzK5amxslo2cKqnQY4FwvuysEmU2A.",
+      "email": "teste@teste.com",
+      "createdAt": "2026-01-23",
+      "isAdmin": false,
+      "income": 0,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 0
+      }
+    },
+    {
+      "id": "de20",
+      "firstName": "João",
+      "lastName": "Oliveira",
+      "username": "joao11",
+      "password": "$2b$10$BYXLbyahhoLqpPKRUA0Yx.gPTmNHYeSnv9YJs.e33JSxlOJcD60hG",
+      "email": "teste@teste.com",
+      "createdAt": "2026-01-23",
+      "isAdmin": false,
+      "income": 0,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 0
+      }
     }
   ],
   "wallets": [
@@ -491,7 +566,7 @@
     {
       "id": "d0ac",
       "userId": null,
-      "token": "4fd38099-5661-4f7f-a4ed-4c1caf5bc74a"
+      "token": "41dbb214-0046-4788-97f4-367b17839645"
     },
     {
       "id": "4d6e",
@@ -2489,6 +2564,15 @@
       "type": "withdraw",
       "amount": 140,
       "date": "2026-01-20T14:25:48.571Z"
+    },
+    {
+      "id": "886e",
+      "userId": "de20",
+      "category": "user",
+      "typeId": "de20",
+      "type": "edit",
+      "amount": 0,
+      "date": "2026-01-23T15:03:06.261Z"
     }
   ],
   "categories": [
