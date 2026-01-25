@@ -1,7 +1,8 @@
 <script>
 import { Plus, Minus, Trash2, Wallet } from "lucide-vue-next";
 import { confirmAction, inputAmountAlert, toast } from "@/utils/swal";
-import Button from "./Button.vue";
+import Button from "@/components/Button.vue";
+import { formattedIncome } from "@/utils/utils";
 
 export default {
   name: "WalletCard",
@@ -38,8 +39,15 @@ export default {
       const actionText = actionMap[moveType];
 
       inputAmountAlert(moveType, actionText).then((result) => {
-        const value = parseFloat(result.value);
+        let value = parseFloat(result.value);
         if (result.isConfirmed && value > 0) {
+          if (value > this.wallet.balance && moveType === "withdraw") {
+            toast.fire({
+              icon: "error",
+              title: `Não tens dinheiro suficiente na carteira! Adiciona ${formattedIncome(value - this.wallet.balance)} antes de retirares esse valor.`,
+            });
+            return;
+          }
           this.$emit("movement", [
             this.wallet.id,
             moveType === "deposit" ? value : -value,
@@ -56,7 +64,7 @@ export default {
     deleteWallet() {
       confirmAction(
         "Tens a certeza?",
-        "Vais apagar esta carteira para sempre!"
+        "Vais apagar esta carteira para sempre!",
       ).then(async (result) => {
         if (result.isConfirmed) {
           this.$emit("deleteWallet", this.wallet.id);

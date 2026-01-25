@@ -23,12 +23,10 @@ export default {
     return {
       isSubmitted: false,
       error: null,
-
-      // Dados do formulário centralizados
       form: {
         name: "",
         initialAmount: "",
-        color: "#4ddf7b", // Cor stackrgreen padrão
+        color: "#4ddf7b",
       },
     };
   },
@@ -179,7 +177,7 @@ export default {
             <Button
               variant="fill"
               type="submit"
-              class="flex-[2]"
+              class="flex-2"
               :disabled="!form.name"
             >
               Criar Carteira
@@ -215,7 +213,6 @@ export default {
   animation: scale-in 0.2s ease-out forwards;
 }
 
-/* Garante que o input color não tenha bordas feias em alguns browsers */
 input[type="color"]::-webkit-color-swatch-wrapper {
   padding: 0;
 }

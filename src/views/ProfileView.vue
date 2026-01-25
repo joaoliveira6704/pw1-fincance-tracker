@@ -7,8 +7,6 @@ import { useAuthStore } from "@/stores/authStore";
 import { useUsersStore } from "@/stores/userStore";
 import { useLogStore } from "@/stores/logStore";
 import { mapActions, mapState } from "pinia";
-import Swal from "sweetalert2";
-import { getUserId } from "@/utils/session";
 import { confirmAction, toast } from "@/utils/swal";
 import EditProfileModal from "@/components/modal/EditProfileModal.vue";
 
@@ -40,7 +38,7 @@ export default {
 
     sortedLogs() {
       return [...(this.logs || [])].sort(
-        (a, b) => new Date(b.date) - new Date(a.date)
+        (a, b) => new Date(b.date) - new Date(a.date),
       );
     },
   },
@@ -57,7 +55,7 @@ export default {
     logoutUser() {
       confirmAction(
         "Tens a certeza?",
-        "Vais ter de iniciar sessão novamente!"
+        "Vais ter de iniciar sessão novamente!",
       ).then(async (result) => {
         if (result.isConfirmed) {
           this.logout();
@@ -69,7 +67,7 @@ export default {
       this.isEditModalOpen = true;
     },
 
-    // --- LÓGICA PELO USERNAME ---
+    // LÓGICA PELO USERNAME
     async loadProfileData() {
       this.isLoading = true;
       this.error = null;
@@ -147,7 +145,7 @@ export default {
         v-if="
           user.username == currentUser.username
             ? true
-            : user.preferences?.private ?? false
+            : (user.preferences?.private ?? false)
         "
         :logs="sortedLogs"
       />

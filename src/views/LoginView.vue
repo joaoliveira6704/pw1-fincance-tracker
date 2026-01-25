@@ -35,7 +35,6 @@ export default {
 </script>
 
 <template>
-  <!-- WRAPPER -->
   <div
     class="flex bg-main-bg flex-col h-screen mx-auto items-center justify-center gap-2.5"
   >

@@ -2,14 +2,14 @@
 import { useWalletStore } from "@/stores/walletStore";
 import { mapActions, mapState } from "pinia";
 import { getUserId } from "@/utils/session";
-import WalletCard from "@/components/WalletCard.vue";
+import WalletCard from "@/components/cards/WalletCard.vue";
 import Button from "@/components/Button.vue";
 import CreateWalletModal from "@/components/modal/CreateWalletModal.vue";
 import { PlusCircle, Wallet } from "lucide-vue-next";
 import { useLogStore } from "@/stores/logStore";
 import { formattedDate, formattedIncome } from "@/utils/utils";
 import { toast } from "@/utils/swal";
-import ViewWalletModal from "../modal/ViewWalletModal.vue";
+import ViewWalletModal from "@/components/modal/ViewWalletModal.vue";
 
 export default {
   components: {
@@ -33,7 +33,10 @@ export default {
     ...mapState(useWalletStore, ["wallets"]),
     totalWalletAmount() {
       return formattedIncome(
-        this.wallets.reduce((sum, item) => sum + (Number(item.balance) || 0), 0)
+        this.wallets.reduce(
+          (sum, item) => sum + (Number(item.balance) || 0),
+          0,
+        ),
       );
     },
   },
@@ -54,7 +57,7 @@ export default {
         formData.name,
         formData.color,
         userId,
-        formData.initialAmount
+        formData.initialAmount,
       );
 
       await this.addNewLog(
@@ -62,7 +65,7 @@ export default {
         "wallet",
         null,
         "create",
-        formData.initialAmount
+        formData.initialAmount,
       );
 
       this.showCreateModal = false;

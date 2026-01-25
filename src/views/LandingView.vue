@@ -1,5 +1,5 @@
 <script>
-import BlurCircle from "@/components/BlurCircle.vue";
+import BlurCircle from "@/components/landingpage/BlurCircle.vue";
 import Hero from "@/components/landingpage/Hero.vue";
 import Navbar from "@/components/landingpage/Navbar.vue";
 import LightDarkBtn from "@/components/LightDarkBtn.vue";

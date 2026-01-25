@@ -59,7 +59,6 @@ export default {
       const base =
         "w-full bg-[#9e9e9e]/50 rounded-xl px-3 py-2 hover:bg-[#C5C4CB]/50 focus:bg-[#C5C4CB]/50 transition-colors outline-1";
 
-      // MUDANÇA 2: Validação verifica categoryId
       if (!this.isSubmitted && !this.categoryId)
         return `${base} outline-gray-500`;
       return this.categoryId

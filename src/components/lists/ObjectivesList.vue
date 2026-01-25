@@ -7,8 +7,8 @@ import { useLogStore } from "@/stores/logStore";
 import { getUserId } from "@/utils/session";
 import { mapState, mapActions } from "pinia";
 import { confirmAction, inputAmountAlert, toast } from "@/utils/swal";
-import Button from "./Button.vue";
-import EditObjectiveModal from "./modal/EditObjectiveModal.vue";
+import Button from "@/components/Button.vue";
+import EditObjectiveModal from "@/components/modal/EditObjectiveModal.vue";
 
 export default {
   name: "ObjectivesList",
@@ -48,7 +48,7 @@ export default {
       });
     },
 
-    // Objetivos ativos (não passados) e PARTILHADOS
+    // Objects that are both active and shared
     sharedObjectives() {
       const today = new Date();
       const userId = getUserId();
@@ -62,7 +62,7 @@ export default {
       });
     },
 
-    // Objetivos ativos (não passados) e INDIVIDUAIS
+    // Individual active objectives
     personalObjectives() {
       const today = new Date();
       return this.objectives.filter((obj) => {
@@ -72,11 +72,11 @@ export default {
       });
     },
 
-    // Soma o valor total de todos os objetivos traçados
+    // Sum value for all objectives
     totalTargetAmount() {
       return this.objectives.reduce(
         (sum, item) => sum + (Number(item.targetAmount) || 0),
-        0
+        0,
       );
     },
   },
@@ -96,13 +96,11 @@ export default {
       }).format(val);
     },
 
-    // --- LÓGICA DO MODAL ---
     handleViewObjective(objective) {
       this.selectedObjective = objective;
       this.isViewModalOpen = true;
     },
 
-    // --- LÓGICA DO MODAL ---
     handleEditObjective(objective) {
       this.selectedObjective = objective;
       this.isEditModalOpen = true;
@@ -123,20 +121,18 @@ export default {
     handleDeleteObjective(objective) {
       confirmAction(
         "Eliminar Objetivo?",
-        "Esta ação é permanente e removerá todo o progresso associado."
+        "Esta ação é permanente e removerá todo o progresso associado.",
       ).then(async (result) => {
         if (result.isConfirmed) {
           try {
-            // 1. Apagar da Store/API
             await this.deleteObjective(objective.id);
 
-            // 2. Registar no Log
             await this.addNewLog(
               getUserId(),
               "objective",
               objective.id,
               "remove",
-              null
+              null,
             );
 
             toast.fire({
@@ -164,7 +160,7 @@ export default {
             "objective",
             objective.id,
             "contribute",
-            value
+            value,
           );
           toast.fire({
             icon: "success",
@@ -305,7 +301,6 @@ export default {
 </template>
 
 <style scoped>
-/* Estilos herdados e limpos */
 .grid {
   perspective: 1000px;
 }

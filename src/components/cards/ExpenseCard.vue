@@ -122,16 +122,14 @@ export default {
       </span>
     </div>
 
-    <p
-      class="text-secondary-text text-sm font-Roboto line-clamp-2 mb-6 flex-grow"
-    >
+    <p class="text-secondary-text text-sm font-Roboto line-clamp-2 mb-6 grow">
       {{ shortDescription }}
     </p>
 
     <div class="mt-auto pt-4 border-t border-border grid grid-cols-2 gap-2">
       <Button
         variant="outline"
-        class="!px-0 !py-2 w-full flex items-center justify-center hover:!bg-blue-500 hover:!border-blue-500 hover:!text-white"
+        class="px-0! py-2! w-full flex items-center justify-center hover:bg-blue-500! hover:border-blue-500! hover:text-white!"
         title="Ver Detalhes"
         @click.stop="$emit('edit', expense)"
       >
@@ -140,7 +138,7 @@ export default {
 
       <Button
         variant="outline"
-        class="!px-0 !py-2 w-full flex items-center justify-center hover:!bg-red-500 hover:!border-red-500 hover:!text-white"
+        class="px-0! py-2! w-full flex items-center justify-center hover:bg-red-500! hover:border-red-500! hover:text-white!"
         title="Eliminar"
         @click.stop="$emit('delete', expense.id)"
       >

@@ -171,13 +171,10 @@ export default {
 </script>
 
 <template>
-  <!-- WRAPPER -->
   <div class="flex h-screen bg-main-bg gap-5">
-    <!-- form -->
     <form
       class="relative m-auto bg-navbar-bg border border-border text-primary flex flex-col w-200 h-fit p-10 py-10 justify-between rounded-xl"
     >
-      <!-- title wrapper -->
       <div class="flex font-ProximaNova text-center pb-5 font-bold">
         <h1 class="text-3xl m-auto">
           Bem vind@

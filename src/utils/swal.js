@@ -39,9 +39,7 @@ export const toast = Swal.mixin({
   },
 });
 
-/**
- * Alerta de Confirmação (Sim/Não)
- */
+// Alerta de Confirmação (Sim/Não)
 export const confirmAction = async (title, text) => {
   return Swal.fire({
     ...baseConfig,
@@ -54,9 +52,7 @@ export const confirmAction = async (title, text) => {
   });
 };
 
-/**
- * Alerta de Input de Quantia (Depósito/Levantamento)
- */
+// Alerta de Input de Quantia (Depósito/Levantamento)
 export const inputAmountAlert = async (moveType, actionText) => {
   return Swal.fire({
     ...baseConfig,

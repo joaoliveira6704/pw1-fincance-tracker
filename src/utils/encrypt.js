@@ -1,8 +1,6 @@
 import bcrypt from "bcryptjs";
 
-/**
- * Encripta uma password em texto limpo
- */
+// Encripta uma password em texto limpo
 export async function encryptPassword(password) {
   try {
     const salt = await bcrypt.genSalt(10);
@@ -15,9 +13,7 @@ export async function encryptPassword(password) {
   }
 }
 
-/**
- * Compara a password introduzida com o hash guardado
- */
+// Compara a password introduzida com o hash guardado
 export async function comparePassword(userInputPassword, storedHashedPassword) {
   console.log(userInputPassword, " ", storedHashedPassword);
 

@@ -1,11 +1,10 @@
 <script>
 import { useCategoryStore } from "@/stores/categoryStore";
-import ObjectivesList from "@/components/ObjectivesList.vue";
+import ObjectivesList from "@/components/lists/ObjectivesList.vue";
 import { mapActions, mapState } from "pinia";
 import { useExpenseStore } from "@/stores/expenseStore";
 import CreateObjectiveModal from "@/components/modal/CreateObjectiveModal.vue";
 import { useFriendStore } from "@/stores/friendStore";
-import { getUserId } from "@/utils/session";
 import { useUsersStore } from "@/stores/userStore";
 import ObjectivesSkeleton from "@/components/skeletons/ObjectivesSkeleton.vue";
 

@@ -12,7 +12,6 @@
 </template>
 
 <script>
-import { RouterLink } from "vue-router";
 import Button from "@/components/Button.vue";
 import LightDarkBtn from "@/components/LightDarkBtn.vue";
 

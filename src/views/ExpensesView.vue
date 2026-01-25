@@ -1,16 +1,14 @@
 <script>
 import CreateExpenseModal from "@/components/modal/CreateExpenseModal.vue";
 import { useCategoryStore } from "@/stores/categoryStore";
-import ExpensesList from "@/components/ExpensesList.vue";
+import ExpensesList from "@/components/lists/ExpensesList.vue";
 import { mapActions, mapState } from "pinia";
 import { useExpenseStore } from "@/stores/expenseStore";
 import AmountSlider from "@/components/slider/AmountSlider.vue";
 import { useUsersStore } from "@/stores/userStore";
-import ProfileSkeleton from "@/components/skeletons/ProfileSkeleton.vue";
 import { toast } from "@/utils/swal";
 import ExpensesSkeleton from "@/components/skeletons/ExpensesSkeleton.vue";
 import { useWalletStore } from "@/stores/walletStore";
-import { formattedIncome } from "@/utils/utils";
 
 export default {
   data() {

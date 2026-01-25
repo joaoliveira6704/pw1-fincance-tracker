@@ -6,10 +6,9 @@ import { useExpenseStore } from "@/stores/expenseStore";
 import { useLogStore } from "@/stores/logStore"; // Para registar logs
 import { getUserId } from "@/utils/session";
 import { mapState, mapActions } from "pinia";
-import Swal from "sweetalert2"; // Importar SweetAlert
-import EditExpenseModal from "./modal/EditExpenseModal.vue";
+import EditExpenseModal from "@/components/modal/EditExpenseModal.vue";
 import { useCategoryStore } from "@/stores/categoryStore";
-import { toast } from "@/utils/swal";
+import { confirmAction, toast } from "@/utils/swal";
 
 export default {
   components: {
@@ -30,15 +29,6 @@ export default {
       isViewModalOpen: false,
       isEditModalOpen: false,
       selectedExpense: null,
-
-      // Ícone SVG para o Alert
-      alertIcon: `
-        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="8" x2="12" y2="12"/>
-          <line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-      `,
     };
   },
   computed: {
@@ -48,7 +38,7 @@ export default {
     enrichedExpenses() {
       return this.expenses.map((expense) => {
         const categoryObj = this.categories.find(
-          (c) => c.id == expense.categoryId
+          (c) => c.id == expense.categoryId,
         );
         return {
           ...expense,
@@ -59,7 +49,7 @@ export default {
     filteredExpenses() {
       if (this.activeFilter === "all") return this.enrichedExpenses;
       return this.enrichedExpenses.filter(
-        (e) => e.category === this.activeFilter
+        (e) => e.category === this.activeFilter,
       );
     },
     hasExpenses() {
@@ -68,12 +58,11 @@ export default {
     totalAmount() {
       return this.filteredExpenses.reduce(
         (sum, item) => sum + Number(item.amount),
-        0
+        0,
       );
     },
   },
   methods: {
-    // Ações das Stores
     ...mapActions(useExpenseStore, ["removeExpense", "updateExpense"]),
     ...mapActions(useLogStore, ["addNewLog"]),
     ...mapActions(useCategoryStore, ["fetchCategories"]),
@@ -88,7 +77,6 @@ export default {
       }).format(val);
     },
 
-    // --- LÓGICA DO MODAL DE VER ---
     handleViewExpense(expense) {
       this.selectedExpense = expense;
       this.isViewModalOpen = true;
@@ -99,57 +87,21 @@ export default {
       this.isEditModalOpen = true;
     },
 
-    // --- CONFIGURAÇÃO DO SWAL ---
-    getSwalConfig(title, text, showCancel = false) {
-      return {
-        title: title,
-        text: text,
-        iconHtml: this.alertIcon,
-        buttonsStyling: false,
-        showCancelButton: showCancel,
-        confirmButtonText: "Sim",
-        cancelButtonText: "Cancelar",
-        customClass: {
-          popup: "stackr-swal-popup",
-          title: "stackr-swal-title",
-          htmlContainer: "stackr-swal-text",
-          icon: "stackr-swal-icon",
-          confirmButton: "stackr-swal-confirm",
-          cancelButton: "stackr-swal-cancel",
-          actions: "stackr-swal-actions",
-        },
-      };
-    },
-
-    // --- LÓGICA DE APAGAR ---
     handleDeleteExpense(id) {
-      Swal.fire(
-        this.getSwalConfig(
-          "Tens a certeza?",
-          "Esta ação vai apagar a despesa permanentemente!",
-          true
-        )
+      confirmAction(
+        "Tens a certeza?",
+        "Esta ação vai apagar a despesa permanentemente!",
       ).then(async (result) => {
         if (result.isConfirmed) {
           try {
             await this.removeExpense(id);
 
             await this.addNewLog(getUserId(), "expense", null, "remove", null);
-            Swal.fire({
-              ...this.getSwalConfig("Sucesso!", "A despesa foi removida."),
-              icon: "success",
-              iconHtml: undefined, // Remove o ícone customizado para usar o check padrão ou mantém undefined se quiseres sem ícone
-            });
+
+            toast.fire("A despesa foi removida", "", "success");
           } catch (error) {
             console.error(error);
-            Swal.fire({
-              ...this.getSwalConfig(
-                "Erro",
-                "Não foi possível apagar a despesa."
-              ),
-              icon: "error",
-              iconHtml: undefined,
-            });
+            toast.fire("Houve um erro ao apagar a despesa", "", "error");
           }
         }
       });
@@ -166,7 +118,7 @@ export default {
         "expense",
         expense.id,
         "update",
-        expense.amount
+        expense.amount,
       );
     },
   },
@@ -306,62 +258,5 @@ export default {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* --- ESTILOS DO SWEETALERT (Para garantir que funcionam neste ficheiro) --- */
-.stackr-swal-popup {
-  background-color: var(--secondary-bg) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  padding: 2rem !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5) !important;
-}
-.stackr-swal-title {
-  color: var(--primary-text) !important;
-  font-family: var(--font-ProximaNova);
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
-}
-.stackr-swal-text {
-  color: var(--secondary-text) !important;
-  font-size: 1rem !important;
-}
-.stackr-swal-icon {
-  border: none !important;
-  margin-bottom: 1rem !important;
-}
-.stackr-swal-actions {
-  gap: 12px;
-  width: 100%;
-}
-.stackr-swal-confirm {
-  background-color: var(--color-stackrgreen-500) !important;
-  color: #000 !important;
-  border: none !important;
-  padding: 12px 24px !important;
-  border-radius: 8px !important;
-  font-weight: 600 !important;
-  font-size: 1rem !important;
-  cursor: pointer;
-  transition: transform 0.1s ease;
-}
-.stackr-swal-confirm:hover {
-  filter: brightness(1.1);
-  transform: scale(1.02);
-}
-.stackr-swal-cancel {
-  background-color: transparent !important;
-  border: 1px solid var(--border) !important;
-  color: var(--secondary-text) !important;
-  padding: 12px 24px !important;
-  border-radius: 8px !important;
-  font-weight: 500 !important;
-  font-size: 1rem !important;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.stackr-swal-cancel:hover {
-  background-color: var(--main-bg) !important;
-  color: var(--primary-text) !important;
 }
 </style>

@@ -40,11 +40,11 @@ export default {
     },
 
     isShared() {
-      // Agora verifica se existem membros no array
+      // Verifies if the array has any members
       return this.objective.memberIds && this.objective.memberIds.length > 0;
     },
 
-    // Calcula a percentagem de progresso
+    // Calculates progress percentage
     progressPercentage() {
       return getObjectiveData(this.objective).progress;
     },
@@ -143,7 +143,7 @@ export default {
 
       <Button
         variant="outline-full"
-        class="flex items-center justify-center hover:!bg-blue-500 hover:!border-blue-500 hover:!text-white"
+        class="flex items-center justify-center hover:bg-blue-500! hover:border-blue-500! hover:text-white!"
         @click.stop="$emit('edit', objective)"
       >
         <Pencil class="w-4 h-4" />

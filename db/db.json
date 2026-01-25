@@ -175,7 +175,7 @@
     {
       "id": "4cce",
       "name": "abc",
-      "balance": 1122,
+      "balance": 0,
       "currency": "EUR",
       "color": "#4ddf7b",
       "userId": "1",
@@ -192,33 +192,13 @@
     {
       "id": "e6b38506-c8a0-46c4-a89c-8446115817cb",
       "name": "teste",
-      "balance": 145,
+      "balance": 5,
       "color": "#e41131",
       "userId": "1",
       "isArchived": false
     }
   ],
   "expenses": [
-    {
-      "id": "ae60",
-      "userId": null,
-      "date": "1932-12-03",
-      "name": "abc",
-      "amount": 34242,
-      "description": "Compras no pingo-doce",
-      "categoryId": 2,
-      "category": "Transporte"
-    },
-    {
-      "id": "9b22",
-      "userId": null,
-      "name": "abc",
-      "date": "1993-12-02",
-      "amount": 12,
-      "categoryId": 2,
-      "description": "jsxjsjasjxnajxas",
-      "category": "Transporte"
-    },
     {
       "id": "da23",
       "userId": null,
@@ -227,16 +207,6 @@
       "amount": 2,
       "categoryId": 2,
       "description": "sdfefef"
-    },
-    {
-      "id": "1c8b",
-      "userId": null,
-      "name": "ab",
-      "date": "1992-12-02",
-      "amount": 2,
-      "categoryId": 2,
-      "description": "efef",
-      "category": "Transporte"
     },
     {
       "id": "6936",
@@ -260,11 +230,12 @@
     {
       "id": "189e",
       "userId": "1",
-      "name": "ddsd",
+      "name": "ddsda",
       "date": "2026-01-03",
-      "amount": 12,
+      "amount": 124,
       "categoryId": 222,
-      "description": ""
+      "description": "",
+      "category": "Outros"
     },
     {
       "id": "0a18",
@@ -2670,6 +2641,123 @@
       "type": "update",
       "amount": 34242,
       "date": "2026-01-23T20:08:45.103Z"
+    },
+    {
+      "id": "b2dc",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-24T15:13:11.675Z"
+    },
+    {
+      "id": "651e",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-24T15:14:02.285Z"
+    },
+    {
+      "id": "bb56",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-24T15:15:42.126Z"
+    },
+    {
+      "id": "aa8f",
+      "userId": "1",
+      "category": "expense",
+      "typeId": "189e",
+      "type": "update",
+      "amount": 124,
+      "date": "2026-01-24T15:15:58.546Z"
+    },
+    {
+      "id": "4e55",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 2,
+      "date": "2026-01-24T15:17:41.320Z"
+    },
+    {
+      "id": "ddd9",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "deposit",
+      "amount": 33,
+      "date": "2026-01-24T15:17:56.943Z"
+    },
+    {
+      "id": "f917",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "withdraw",
+      "amount": 31,
+      "date": "2026-01-24T15:19:51.286Z"
+    },
+    {
+      "id": "c8cf",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "4cce",
+      "type": "withdraw",
+      "amount": 1200,
+      "date": "2026-01-24T15:21:45.850Z"
+    },
+    {
+      "id": "e830",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "e6b38506-c8a0-46c4-a89c-8446115817cb",
+      "type": "withdraw",
+      "amount": 50,
+      "date": "2026-01-24T15:22:07.229Z"
+    },
+    {
+      "id": "dc05",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "e6b38506-c8a0-46c4-a89c-8446115817cb",
+      "type": "withdraw",
+      "amount": 90,
+      "date": "2026-01-24T15:24:30.944Z"
+    },
+    {
+      "id": "9284",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "4cce",
+      "type": "deposit",
+      "amount": 200,
+      "date": "2026-01-24T15:25:26.261Z"
+    },
+    {
+      "id": "90bb",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "4cce",
+      "type": "withdraw",
+      "amount": 99,
+      "date": "2026-01-24T15:25:34.638Z"
+    },
+    {
+      "id": "f4d0",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "4cce",
+      "type": "withdraw",
+      "amount": 23,
+      "date": "2026-01-24T15:25:37.242Z"
     }
   ],
   "categories": [

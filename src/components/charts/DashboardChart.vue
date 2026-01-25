@@ -160,9 +160,9 @@ export default {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
 
-      const colorGreen = "#4ddf7b"; // --stackr-green
-      const colorRed = "#ef4444"; // Vermelho padrão (para despesas)
-      const colorBlue = "#3b82f6"; // Azul padrão (para objetivos)
+      const colorGreen = "#4ddf7b";
+      const colorRed = "#ef4444";
+      const colorBlue = "#3b82f6";
 
       this.chartData = {
         labels: rawData.labels,

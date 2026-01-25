@@ -60,6 +60,4 @@ export default {
   </div>
 </template>
 
-<style scoped>
-/* Estilos específicos se necessário */
-</style>
+<style scoped></style>

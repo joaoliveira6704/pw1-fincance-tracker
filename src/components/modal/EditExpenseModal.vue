@@ -36,7 +36,6 @@ export default {
   emits: ["close", "save"],
   data() {
     return {
-      // Local state to hold edits
       localExpense: {
         name: "",
         amount: 0,
@@ -47,7 +46,6 @@ export default {
     };
   },
   watch: {
-    // Whenever modal opens, sync the prop to local state
     isOpen(newVal) {
       if (newVal && this.expense) {
         this.localExpense = JSON.parse(JSON.stringify(this.expense));

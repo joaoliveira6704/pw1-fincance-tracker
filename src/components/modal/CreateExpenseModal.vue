@@ -36,7 +36,7 @@ export default {
     return {
       isOpen: false,
 
-      // Dados do formulário
+      // Form data
       date: new Date().toISOString().substr(0, 10),
       name: "",
       amount: "",

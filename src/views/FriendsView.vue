@@ -84,7 +84,6 @@ export default {
       return `https://api.dicebear.com/9.x/identicon/png?seed=${username}&scale=70&backgroundColor=#ffffff`;
     },
 
-    // Helper to normalize data for the UserCard component
     getUserProps(user) {
       if (this.activeTab === "discover") {
         return {
@@ -139,7 +138,7 @@ export default {
     async removeFriend(id) {
       await confirmAction(
         "Tens a certeza?",
-        "Vais deixar de ser amigo deste utilizador!"
+        "Vais deixar de ser amigo deste utilizador!",
       ).then(async (result) => {
         if (result.isConfirmed) {
           await this.removeFriendship(id);
@@ -244,8 +243,8 @@ export default {
               activeTab === "discover"
                 ? "Pessoas Novas"
                 : activeTab === "following"
-                ? "A Seguir"
-                : "Seguidores"
+                  ? "A Seguir"
+                  : "Seguidores"
             }}
             <span class="text-(--secondary-text) text-base font-normal"
               >({{ filteredDisplayList.length }})</span

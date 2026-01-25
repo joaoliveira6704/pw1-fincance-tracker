@@ -75,22 +75,22 @@ export default {
     ...mapActions(useLogStore, ["fetchUserLogs"]),
     ...mapActions(useObjectivesStore, ["fetchObjectives"]),
     applyMetrics() {
-      // --- 1. CÁLCULO DO SALDO TOTAL (Atual) ---
+      // CÁLCULO DO SALDO TOTAL
       const currentBalance = this.wallets.reduce(
         (sum, wallet) => sum + Number(wallet.balance),
-        0
+        0,
       );
       this.metrics[0].value = formattedIncome(currentBalance);
 
-      // --- 2. CÁLCULO DA TREND DO SALDO ---
+      // CÁLCULO DA TREND DO SALDO
       const now = new Date();
       const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
-      // Calculamos quanto foi adicionado/removido das carteiras NESTE mês através dos logs
+      // Calculamos quanto foi adicionado/removido das carteiras neste mês através dos logs
       const currentMonthWalletChanges = this.userData
         .filter(
           (log) =>
-            new Date(log.date) >= firstDayOfMonth && log.category === "wallet"
+            new Date(log.date) >= firstDayOfMonth && log.category === "wallet",
         )
         .reduce((acc, log) => {
           const amount = Number(log.amount) || 0;
@@ -109,13 +109,13 @@ export default {
           ((currentBalance - previousBalance) / previousBalance) * 100;
       }
 
-      // Atualizar metric do Saldo (index 0)
+      // Atualizar metrics do Saldo
       const balanceSign = balanceTrend > 0 ? "+" : "";
       this.metrics[0].trend = `${balanceSign}${balanceTrend.toFixed(1)}%`;
       this.metrics[0].trendUp = balanceTrend >= 0;
       this.metrics[0].isGood = balanceTrend >= 0; // Para saldo, subir é bom!
 
-      // --- 3. CÁLCULO DAS DESPESAS (metric index 1) ---
+      // CÁLCULO DAS DESPESAS
       const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       const currentMonthTotal = this.getTotalByMonth(now);
       const prevMonthTotal = this.getTotalByMonth(prevDate) || 1; // evita NaN
@@ -130,13 +130,13 @@ export default {
       const expSign = expenseTrend > 0 ? "+" : "";
       this.metrics[1].trend = `${expSign}${expenseTrend.toFixed(1)}%`;
       this.metrics[1].trendUp = expenseTrend > 0;
-      this.metrics[1].isGood = expenseTrend <= 0; // Para despesa, subir é mau!
+      this.metrics[1].isGood = expenseTrend <= 0;
       this.metrics[1].subtext = `${budgetUsage.toFixed(
-        0
+        0,
       )}% do limite mensal utilizado`;
       this.metrics[1].footer = `Limite Mensal ${formattedIncome(budgetLimit)}`;
 
-      // --- 4. CÁLCULO DOS OBJETIVOS (metric index 2) ---
+      // CÁLCULO DOS OBJETIVOS
       let processedObjData = processObjectivesData(this.objectives);
       this.metrics[2].value =
         this.objectives.length > 0
@@ -144,7 +144,7 @@ export default {
           : "Sem Objetivos";
 
       this.metrics[2].subtext = `${formattedIncome(
-        processedObjData.sum
+        processedObjData.sum,
       )} guardados`;
       this.metrics[2].footer = `Objetivos Ativos: ${this.objectives.length}`;
 

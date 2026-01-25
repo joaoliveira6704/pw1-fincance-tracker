@@ -1,8 +1,4 @@
-/**
- * Formats Date
- * @param {Date} date - The date to format
- * @returns {String} - String with formatted date ("Ex: 1 de Janeiro de 2026")
- */
+// Formats date to pt-PT
 export function formattedDate(date) {
   if (!date) return "";
   return new Date(date)
@@ -14,11 +10,7 @@ export function formattedDate(date) {
     .toUpperCase();
 }
 
-/**
- * Formats Value String
- * @param {Number} value - The money quantity to format
- * @returns {String} - String with formatted income ("Ex: 12000.00 €")
- */
+// Formats a value string to pt-PT
 export function formattedIncome(income) {
   if (!income) return "0.00 €";
   return new Intl.NumberFormat("pt-PT", {
@@ -39,7 +31,7 @@ export function getDailyCount(data) {
     const day = String(d.getDate()).padStart(2, "0");
     const dateKey = `${year}-${month}-${day}`;
 
-    // Se a data já existe, soma. Se não, começa em 1.
+    // Se a data já existe, soma. Se não, começa em 1
     acc[dateKey] = (acc[dateKey] || 0) + 1;
     return acc;
   }, {});
@@ -51,15 +43,7 @@ export function getDailyCount(data) {
   }));
 }
 
-/**
- * Processes Logs and returns Arrays with data
- * @param {Array} logs - Transactions List
- * @param {Date} referenceDate - Reference Date (today)
- * @returns {Object|null} - Object with all data lists
- */
-/**
- * Processes Logs and returns Arrays with data
- */
+// Process logs and return array
 export function processChartData(logs, referenceDate) {
   if (!logs || logs.length === 0) return null;
 
@@ -80,7 +64,7 @@ export function processChartData(logs, referenceDate) {
   let accumulatedObjectives = 0;
 
   const sortedLogs = [...logs].sort(
-    (a, b) => new Date(a.date) - new Date(b.date)
+    (a, b) => new Date(a.date) - new Date(b.date),
   );
 
   // Cálculo do Saldo Inicial
@@ -115,7 +99,7 @@ export function processChartData(logs, referenceDate) {
     labels.push(
       d
         .toLocaleDateString("pt-PT", { day: "2-digit", month: "short" })
-        .toUpperCase()
+        .toUpperCase(),
     );
 
     // As Despesas passam a 0 a cada dia
@@ -124,7 +108,7 @@ export function processChartData(logs, referenceDate) {
     const daysLogs = sortedLogs.filter((l) => {
       const dLog = new Date(l.date);
       const dLogStr = `${dLog.getFullYear()}-${String(
-        dLog.getMonth() + 1
+        dLog.getMonth() + 1,
       ).padStart(2, "0")}-${String(dLog.getDate()).padStart(2, "0")}`;
       return dLogStr === currentDateStr;
     });
@@ -160,15 +144,13 @@ export function processChartData(logs, referenceDate) {
   return { labels, dataBalance, dataExpenses, dataObjectives };
 }
 
-/**
- * Retorna os dados de um objetivo individual
- */
+// Retorna os dados de um objetivo individual
 export function getObjectiveData(objective) {
   const contributions = objective.contributions || [];
 
   const sum = contributions.reduce(
     (acc, contribution) => acc + Number(contribution.amount || 0),
-    0
+    0,
   );
 
   const target = Number(objective.targetAmount) || 1;
@@ -183,9 +165,7 @@ export function getObjectiveData(objective) {
   };
 }
 
-/**
- * Processa uma lista de objetivos
- */
+// Process a objectives array
 export function processObjectivesData(objectives) {
   // Retorna o objeto com zeros
   if (!objectives || objectives.length === 0) {
