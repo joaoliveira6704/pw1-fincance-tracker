@@ -46,6 +46,7 @@ export default {
           isGood: true,
           subtext: "Soma do saldo das tuas carteiras",
           footer: "Atualizado em tempo real",
+          hasTrend: true,
         },
         {
           label: "Despesas",
@@ -64,6 +65,7 @@ export default {
           isGood: true,
           subtext: "",
           footer: "",
+          hasTrend: false,
         },
       ],
     };
@@ -75,45 +77,22 @@ export default {
     ...mapActions(useLogStore, ["fetchUserLogs"]),
     ...mapActions(useObjectivesStore, ["fetchObjectives"]),
     applyMetrics() {
-      // CÁLCULO DO SALDO TOTAL
       const currentBalance = this.wallets.reduce(
         (sum, wallet) => sum + Number(wallet.balance),
         0,
       );
       this.metrics[0].value = formattedIncome(currentBalance);
 
-      // CÁLCULO DA TREND DO SALDO
+      // Calculate
       const now = new Date();
-      const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
-      // Calculamos quanto foi adicionado/removido das carteiras neste mês através dos logs
-      const currentMonthWalletChanges = this.userData
-        .filter(
-          (log) =>
-            new Date(log.date) >= firstDayOfMonth && log.category === "wallet",
-        )
-        .reduce((acc, log) => {
-          const amount = Number(log.amount) || 0;
-          if (["add", "create"].includes(log.type)) return acc + amount;
-          if (log.type === "remove") return acc - amount;
-          return acc;
-        }, 0);
-
-      // Saldo anterior = Saldo atual - Mudanças deste mês
-      const previousBalance = currentBalance - currentMonthWalletChanges;
-
-      // Evitar divisão por zero e calcular %
-      let balanceTrend = 0;
-      if (previousBalance > 0) {
-        balanceTrend =
-          ((currentBalance - previousBalance) / previousBalance) * 100;
-      }
+      let balanceTrend = currentBalance > 200;
 
       // Atualizar metrics do Saldo
-      const balanceSign = balanceTrend > 0 ? "+" : "";
-      this.metrics[0].trend = `${balanceSign}${balanceTrend.toFixed(1)}%`;
-      this.metrics[0].trendUp = balanceTrend >= 0;
-      this.metrics[0].isGood = balanceTrend >= 0; // Para saldo, subir é bom!
+      const balanceLabel = balanceTrend ? "Continua!" : "Vamos Melhorar!";
+      this.metrics[0].trend = balanceLabel;
+      this.metrics[0].trendUp = balanceTrend;
+      this.metrics[0].isGood = balanceTrend;
 
       // CÁLCULO DAS DESPESAS
       const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);

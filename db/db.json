@@ -42,39 +42,64 @@
         "private": false,
         "monthlyLimit": 0
       }
+    },
+    {
+      "id": "6",
+      "username": "mark",
+      "password": "$2b$10$TnKY3xqDpWpzprE8X1nMge/UNaHX5QZ1vYrTy9WZV1KERDv47mv06",
+      "firstName": "Mark",
+      "lastName": "Vincent",
+      "createdAt": "2026-01-21",
+      "isAdmin": false,
+      "income": 10000,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 12577
+      }
+    },
+    {
+      "id": "7",
+      "username": "pauljoe",
+      "password": "$2b$10$TnKY3xqDpWpzprE8X1nMge/UNaHX5QZ1vYrTy9WZV1KERDv47mv06",
+      "firstName": "Joe",
+      "lastName": "Paul",
+      "createdAt": "2025-02-22",
+      "isAdmin": false,
+      "income": 240300,
+      "preferences": {
+        "private": true,
+        "monthlyLimit": 12577
+      }
+    },
+    {
+      "id": "8",
+      "username": "julie",
+      "password": "$2b$10$TnKY3xqDpWpzprE8X1nMge/UNaHX5QZ1vYrTy9WZV1KERDv47mv06",
+      "firstName": "Julie",
+      "lastName": "Parks",
+      "createdAt": "2025-12-24",
+      "isAdmin": false,
+      "income": 222212,
+      "preferences": {
+        "private": true,
+        "monthlyLimit": 12577
+      }
     }
   ],
   "wallets": [
     {
-      "id": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "id": "d374b6ac-3b9e-4484-94c4-8a033e37cc45",
       "name": "Fundo de Emergência",
-      "balance": 0,
-      "color": "#e04daa",
+      "balance": 7000,
+      "color": "#e04d8d",
       "userId": "1",
       "isArchived": false
     },
     {
-      "id": "4cce",
-      "name": "abc",
-      "balance": 2000,
-      "currency": "EUR",
-      "color": "#4ddf7b",
-      "userId": "1",
-      "isArchived": false
-    },
-    {
-      "id": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
-      "name": "teste",
-      "balance": 0,
-      "color": "#3dff7b",
-      "userId": "1",
-      "isArchived": false
-    },
-    {
-      "id": "e6b38506-c8a0-46c4-a89c-8446115817cb",
-      "name": "teste",
-      "balance": 5,
-      "color": "#e41131",
+      "id": "12d9959c-6cd5-4055-b46c-366d921a1c7e",
+      "name": "Férias",
+      "balance": 200,
+      "color": "#e0944d",
       "userId": "1",
       "isArchived": false
     }
@@ -301,50 +326,10 @@
       "addedAt": "2025-12-23"
     },
     {
-      "id": "59eb",
-      "userId": "1",
-      "userName": "João Oliveira",
-      "userUsername": "joao",
-      "friendId": "92df",
-      "friendName": "Abc abc",
-      "friendUsername": "acb",
-      "addedAt": "2026-01-08"
-    },
-    {
-      "id": "6c3a",
-      "userId": "1",
-      "userName": "João Oliveira",
-      "userUsername": "joao",
-      "friendId": "61b7",
-      "friendName": "Joao Oliveira",
-      "friendUsername": "diacidos",
-      "addedAt": "2026-01-08"
-    },
-    {
-      "id": "598b",
-      "userId": "1",
-      "userName": "João Oliveira",
-      "userUsername": "joao",
-      "friendId": "d7b4",
-      "friendName": "Teste Segundo",
-      "friendUsername": "teste2",
-      "addedAt": "2026-01-08"
-    },
-    {
       "id": "ea15",
       "userId": "2",
       "userName": "Miguel Neto",
       "userUsername": "miguel",
-      "friendId": "1",
-      "friendName": "João Oliveira",
-      "friendUsername": "joao",
-      "addedAt": "2026-01-08"
-    },
-    {
-      "id": "4dbb",
-      "userId": "6857",
-      "userName": "admin admin",
-      "userUsername": "admin",
       "friendId": "1",
       "friendName": "João Oliveira",
       "friendUsername": "joao",
@@ -361,21 +346,31 @@
       "addedAt": "2026-01-08"
     },
     {
-      "id": "24f9",
+      "id": "3657",
       "userId": "1",
       "userName": "João Oliveira",
       "userUsername": "joao",
-      "friendId": "6857",
-      "friendName": "admin admin",
+      "friendId": "b576",
+      "friendName": "Stackr Admin",
       "friendUsername": "admin",
-      "addedAt": "2026-01-08"
+      "addedAt": "2026-01-25"
+    },
+    {
+      "id": "bf95",
+      "userId": "1",
+      "userName": "João Oliveira",
+      "userUsername": "joao",
+      "friendId": "8",
+      "friendName": "Julie Parks",
+      "friendUsername": "julie",
+      "addedAt": "2026-01-25"
     }
   ],
   "userSessions": [
     {
       "id": "d1f3",
       "userId": "1",
-      "token": "35775cc8-1788-4d0a-8ebd-190428910fcc"
+      "token": "63626ee3-6fb4-464a-855c-10aab958db4f"
     },
     {
       "id": "92c6",
@@ -416,7 +411,9 @@
       "deadline": "2026-01-30",
       "description": "",
       "ownerId": "1",
-      "memberIds": [],
+      "memberIds": [
+        "ea15"
+      ],
       "contributions": [
         {
           "userId": "1",
@@ -2665,6 +2662,87 @@
       "type": "edit",
       "amount": 0,
       "date": "2026-01-25T21:48:12.151Z"
+    },
+    {
+      "id": "901e",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "deposit",
+      "amount": 3000,
+      "date": "2026-01-25T23:25:00.851Z"
+    },
+    {
+      "id": "c1c1",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "deposit",
+      "amount": 3000000000,
+      "date": "2026-01-25T23:25:09.293Z"
+    },
+    {
+      "id": "8b27",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "449b95db-f0de-4f7f-9205-c69eaf037857",
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-25T23:25:16.472Z"
+    },
+    {
+      "id": "b8ad",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "fde9bcf8-5d32-4dcf-a6e4-da80c23a8e76",
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-25T23:25:37.751Z"
+    },
+    {
+      "id": "3ebd",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "e6b38506-c8a0-46c4-a89c-8446115817cb",
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-25T23:25:39.503Z"
+    },
+    {
+      "id": "e912",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "4cce",
+      "type": "remove",
+      "amount": 0,
+      "date": "2026-01-25T23:25:41.150Z"
+    },
+    {
+      "id": "c834",
+      "userId": "1",
+      "category": "objective",
+      "typeId": "20817098-ac03-4c48-980b-b33727227b5b",
+      "type": "update",
+      "amount": 0,
+      "date": "2026-01-25T23:30:53.444Z"
+    },
+    {
+      "id": "929e",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "d374b6ac-3b9e-4484-94c4-8a033e37cc45",
+      "type": "create",
+      "amount": 7000,
+      "date": "2026-01-25T23:43:45.953Z"
+    },
+    {
+      "id": "02c9",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "12d9959c-6cd5-4055-b46c-366d921a1c7e",
+      "type": "create",
+      "amount": 200,
+      "date": "2026-01-25T23:44:09.934Z"
     }
   ],
   "categories": [
