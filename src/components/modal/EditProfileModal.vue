@@ -45,23 +45,23 @@ export default {
       errors: [],
       localUser: {
         username: "",
-        password: "", // Aqui será a NOVA password
+        password: "",
         firstName: "",
         lastName: "",
         income: 0,
         preferences: { private: false },
       },
-      lastPassword: "", // O hash que vem da base de dados
-      passwordOldInput: "", // O que ele digita no campo "Password Atual"
+      lastPassword: "",
+      passwordOldInput: "",
     };
   },
   watch: {
     isOpen(newVal) {
       if (newVal && this.user) {
         this.localUser = JSON.parse(JSON.stringify(this.user));
-        this.lastPassword = this.localUser.password; // Guarda o hash original
-        this.localUser.password = ""; // Limpa para o campo da Nova Password
-        this.passwordOldInput = ""; // Limpa o campo da Password Atual
+        this.lastPassword = this.localUser.password;
+        this.localUser.password = "";
+        this.passwordOldInput = "";
         this.errors = [];
       }
     },
@@ -69,8 +69,7 @@ export default {
   computed: {
     ...mapState(useUsersStore, ["users"]),
     avatarQuery() {
-      return `
-https://api.dicebear.com/9.x/identicon/png?seed=${this.localUser.username}&scale=70&backgroundColor=#ffffff`;
+      return `https://api.dicebear.com/9.x/identicon/png?seed=${this.localUser.username}&scale=70&backgroundColor=#ffffff`;
     },
     isUserNameValid() {
       return this.localUser.username.length > 3;
@@ -91,19 +90,23 @@ https://api.dicebear.com/9.x/identicon/png?seed=${this.localUser.username}&scale
 
     async handleSave() {
       this.errors = [];
+
+      // Create local copy
+      let submissionData = JSON.parse(JSON.stringify(this.localUser));
+
       const isChangingPassword = this.localUser.password.length > 0;
 
       if (isChangingPassword) {
         if (!this.passwordOldInput) {
           this.errors.push(
-            "Insere a password atual para poderes mudar para uma nova."
+            "Insere a password atual para poderes mudar para uma nova.",
           );
           return;
         }
 
         const isCorrect = await comparePassword(
           this.passwordOldInput,
-          this.lastPassword
+          this.lastPassword,
         );
 
         if (!isCorrect) {
@@ -111,21 +114,26 @@ https://api.dicebear.com/9.x/identicon/png?seed=${this.localUser.username}&scale
           return;
         }
 
-        // 3. Se está correta, encriptamos a NOVA password (que está em localUser.password)
-        this.localUser.password = await encryptPassword(
-          this.localUser.password
+        // Encrypt new password
+        submissionData.password = await encryptPassword(
+          this.localUser.password,
         );
       } else {
-        // Se não quer mudar a pass, mantém o hash antigo
-        this.localUser.password = this.lastPassword;
+        submissionData.password = this.lastPassword;
       }
-      if (this.users.find((u) => u.username === this.localUser.username)) {
+
+      // Verify if username exists, while ignoring own
+      const usernameExists = this.users.find(
+        (u) => u.username === this.localUser.username && u.id !== this.user.id,
+      );
+
+      if (usernameExists) {
         if (!this.errors.includes("Username já existe"))
           this.errors.push("Username já existe");
         return;
       }
 
-      this.$emit("save", this.localUser);
+      this.$emit("save", submissionData);
     },
   },
   async mounted() {

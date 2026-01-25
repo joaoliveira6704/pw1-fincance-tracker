@@ -1,25 +1,14 @@
 {
   "users": [
     {
-      "id": "aa6ad8",
-      "username": "testeteste",
-      "firstName": "Teste",
-      "lastName": "Ultimo",
-      "createdAt": "2024-11-24",
-      "income": 0,
-      "isAdmin": false,
-      "objectives": [],
-      "expenses": []
-    },
-    {
       "id": "1",
       "username": "joao",
       "password": "$2b$10$TnKY3xqDpWpzprE8X1nMge/UNaHX5QZ1vYrTy9WZV1KERDv47mv06",
       "firstName": "João",
       "lastName": "Oliveira",
       "createdAt": "2025-05-24",
-      "isAdmin": false,
-      "income": 200,
+      "isAdmin": true,
+      "income": 20000,
       "preferences": {
         "private": false,
         "monthlyLimit": 12577
@@ -32,7 +21,7 @@
       "firstName": "Miguel",
       "lastName": "Neto",
       "createdAt": "2023-04-21",
-      "isAdmin": true,
+      "isAdmin": false,
       "income": 18490,
       "preferences": {
         "private": true,
@@ -40,121 +29,13 @@
       }
     },
     {
-      "id": "6ad8",
-      "username": "testeteste",
-      "firstName": "Taste",
-      "lastName": "Ultimo",
-      "createdAt": "2025-11-24",
-      "income": 0,
-      "isAdmin": false,
-      "objectives": [],
-      "expenses": []
-    },
-    {
-      "id": "d7b4",
-      "username": "teste2",
-      "firstName": "teste",
-      "lastName": "Segundo",
-      "createdAt": "2025-11-24",
-      "income": 0,
-      "isAdmin": false,
-      "objectives": [],
-      "expenses": []
-    },
-    {
-      "id": "6857",
+      "id": "b576",
+      "firstName": "Stackr",
+      "lastName": "Admin",
       "username": "admin",
-      "firstName": "admin",
-      "lastName": "admin",
-      "createdAt": "2025-11-24",
-      "income": 0,
-      "isAdmin": true,
-      "objectives": [],
-      "expenses": []
-    },
-    {
-      "id": "38e59c19-50e1-4b18-affc-49f82932ffef",
-      "firstName": "joao",
-      "lastName": "joao",
-      "username": "joao123",
-      "password": "joao",
-      "email": "joao",
-      "createdAt": "2025-11-24",
-      "isAdmin": false,
-      "income": 0,
-      "preferences": {
-        "currency": "EUR",
-        "theme": "light"
-      }
-    },
-    {
-      "id": "9b58",
-      "firstName": "João",
-      "lastName": "Oliveira",
-      "username": "joao",
-      "password": "$2b$10$eheDOOm1hRjzgfDBCiMw9edl7IRKFoSYTQjiNy0QDn.fIbifmBuCC",
-      "email": "teste@teste.com",
-      "createdAt": "2026-01-23",
-      "isAdmin": false,
-      "income": 0,
-      "preferences": {
-        "private": false,
-        "monthlyLimit": 0
-      }
-    },
-    {
-      "id": "df33",
-      "firstName": "João",
-      "lastName": "Oliveira",
-      "username": "joao",
-      "password": "$2b$10$/OANCITnxmRhnaPzX8tguuHEVQDLWsRqoYRCu2nRh0A7nQNlWJd9C",
-      "email": "teste@teste.com",
-      "createdAt": "2026-01-23",
-      "isAdmin": false,
-      "income": 0,
-      "preferences": {
-        "private": false,
-        "monthlyLimit": 0
-      }
-    },
-    {
-      "id": "aaf3",
-      "firstName": "João",
-      "lastName": "Oliveira",
-      "username": "joao",
-      "password": "$2b$10$2XgT7PfncLT5fsZXf.kOROLx5jT6sFS3WdfeFUIgPYLHEgoqc4mxW",
-      "email": "teste@teste.com",
-      "createdAt": "2026-01-23",
-      "isAdmin": false,
-      "income": 0,
-      "preferences": {
-        "private": false,
-        "monthlyLimit": 0
-      }
-    },
-    {
-      "id": "0406",
-      "firstName": "João",
-      "lastName": "Oliveira",
-      "username": "joao",
-      "password": "$2b$10$oFHTFCwPhDPees1DdrHlvuJUzK5amxslo2cKqnQY4FwvuysEmU2A.",
-      "email": "teste@teste.com",
-      "createdAt": "2026-01-23",
-      "isAdmin": false,
-      "income": 0,
-      "preferences": {
-        "private": false,
-        "monthlyLimit": 0
-      }
-    },
-    {
-      "id": "de20",
-      "firstName": "João",
-      "lastName": "Oliveira",
-      "username": "joao11",
-      "password": "$2b$10$BYXLbyahhoLqpPKRUA0Yx.gPTmNHYeSnv9YJs.e33JSxlOJcD60hG",
-      "email": "teste@teste.com",
-      "createdAt": "2026-01-23",
+      "password": "$2b$10$14Ch1X64KYbsC92Qc/ukVeNUtu73PkjaU//3wKdSl6CZyorpqaPh.",
+      "email": "admin@stackr.com",
+      "createdAt": "2026-01-25",
       "isAdmin": false,
       "income": 0,
       "preferences": {
@@ -175,7 +56,7 @@
     {
       "id": "4cce",
       "name": "abc",
-      "balance": 0,
+      "balance": 2000,
       "currency": "EUR",
       "color": "#4ddf7b",
       "userId": "1",
@@ -199,24 +80,6 @@
     }
   ],
   "expenses": [
-    {
-      "id": "da23",
-      "userId": null,
-      "name": "compra",
-      "date": "1992-12-02",
-      "amount": 2,
-      "categoryId": 2,
-      "description": "sdfefef"
-    },
-    {
-      "id": "6936",
-      "userId": "61b7",
-      "name": "abc",
-      "date": "2025-12-04",
-      "amount": 154,
-      "categoryId": 2,
-      "description": "efesfsfsef"
-    },
     {
       "id": "28ce",
       "userId": "1",
@@ -254,16 +117,6 @@
       "amount": 900,
       "categoryId": "3",
       "description": ""
-    },
-    {
-      "id": "6936",
-      "userId": null,
-      "name": "abc",
-      "date": "2025-12-04",
-      "amount": 154,
-      "categoryId": 2,
-      "walletId": 1,
-      "description": "efesfsfsef"
     },
     {
       "id": "67009bfa-0735-40d3-8174-5618294bc0d8",
@@ -522,7 +375,7 @@
     {
       "id": "d1f3",
       "userId": "1",
-      "token": "808d9db3-7ef8-4c8b-b697-9be44b22021a"
+      "token": "35775cc8-1788-4d0a-8ebd-190428910fcc"
     },
     {
       "id": "92c6",
@@ -547,7 +400,7 @@
     {
       "id": "d0ac",
       "userId": null,
-      "token": "41dbb214-0046-4788-97f4-367b17839645"
+      "token": "e1382b27-c541-4fce-a6f3-ab11b7b2cf49"
     },
     {
       "id": "4d6e",
@@ -2758,6 +2611,60 @@
       "type": "withdraw",
       "amount": 23,
       "date": "2026-01-24T15:25:37.242Z"
+    },
+    {
+      "id": "6f1f",
+      "userId": "1",
+      "category": "wallet",
+      "typeId": "4cce",
+      "type": "deposit",
+      "amount": 2000,
+      "date": "2026-01-25T21:32:40.483Z"
+    },
+    {
+      "id": "3964",
+      "userId": "b576",
+      "category": "user",
+      "typeId": "b576",
+      "type": "edit",
+      "amount": 0,
+      "date": "2026-01-25T21:47:45.109Z"
+    },
+    {
+      "id": "74f2",
+      "userId": "b576",
+      "category": "user",
+      "typeId": "b576",
+      "type": "edit",
+      "amount": 0,
+      "date": "2026-01-25T21:47:48.453Z"
+    },
+    {
+      "id": "3fd1",
+      "userId": "b576",
+      "category": "user",
+      "typeId": "b576",
+      "type": "edit",
+      "amount": 0,
+      "date": "2026-01-25T21:47:56.785Z"
+    },
+    {
+      "id": "e37d",
+      "userId": "b576",
+      "category": "user",
+      "typeId": "b576",
+      "type": "edit",
+      "amount": 0,
+      "date": "2026-01-25T21:48:06.943Z"
+    },
+    {
+      "id": "eebb",
+      "userId": "b576",
+      "category": "user",
+      "typeId": "b576",
+      "type": "edit",
+      "amount": 0,
+      "date": "2026-01-25T21:48:12.151Z"
     }
   ],
   "categories": [
