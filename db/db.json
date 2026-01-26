@@ -84,21 +84,6 @@
         "private": true,
         "monthlyLimit": 12577
       }
-    },
-    {
-      "id": "e40c",
-      "firstName": "Teste",
-      "lastName": "teste",
-      "username": "teste123",
-      "password": "$2b$10$g.ljXCoEdUcQCX.8F96Nm.HNxiPHkBJXwvHMaA5wRjuP3xKK2pFuO",
-      "email": "teste@teste.com",
-      "createdAt": "2026-01-26",
-      "isAdmin": false,
-      "income": 0,
-      "preferences": {
-        "private": false,
-        "monthlyLimit": 0
-      }
     }
   ],
   "wallets": [
@@ -426,9 +411,7 @@
       "deadline": "2026-01-30",
       "description": "",
       "ownerId": "1",
-      "memberIds": [
-        "ea15"
-      ],
+      "memberIds": ["ea15"],
       "contributions": [
         {
           "userId": "1",
