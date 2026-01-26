@@ -312,6 +312,16 @@
       "categoryId": "5",
       "walletId": 1,
       "description": ""
+    },
+    {
+      "id": "42547eb7-cd18-4453-8460-c89049c3cc81",
+      "userId": "1",
+      "name": "teste sort",
+      "date": "2026-01-26",
+      "amount": 666,
+      "categoryId": "1",
+      "walletId": 1,
+      "description": ""
     }
   ],
   "friends": [
@@ -370,7 +380,7 @@
     {
       "id": "d1f3",
       "userId": "1",
-      "token": "63626ee3-6fb4-464a-855c-10aab958db4f"
+      "token": "eaea51c2-7ef4-4270-bd68-51c103caf758"
     },
     {
       "id": "92c6",
@@ -411,7 +421,9 @@
       "deadline": "2026-01-30",
       "description": "",
       "ownerId": "1",
-      "memberIds": ["ea15"],
+      "memberIds": [
+        "ea15"
+      ],
       "contributions": [
         {
           "userId": "1",
@@ -2741,6 +2753,15 @@
       "type": "create",
       "amount": 200,
       "date": "2026-01-25T23:44:09.934Z"
+    },
+    {
+      "id": "6baf",
+      "userId": "1",
+      "category": "expense",
+      "typeId": null,
+      "type": "add",
+      "amount": 666,
+      "date": "2026-01-26T11:09:58.262Z"
     }
   ],
   "categories": [

@@ -36,15 +36,17 @@ export default {
     ...mapState(useCategoryStore, ["categories"]),
 
     enrichedExpenses() {
-      return this.expenses.map((expense) => {
-        const categoryObj = this.categories.find(
-          (c) => c.id == expense.categoryId,
-        );
-        return {
-          ...expense,
-          category: categoryObj ? categoryObj.label : "Outros",
-        };
-      });
+      return this.expenses
+        .map((expense) => {
+          const categoryObj = this.categories.find(
+            (c) => c.id == expense.categoryId,
+          );
+          return {
+            ...expense,
+            category: categoryObj ? categoryObj.label : "Outros",
+          };
+        })
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
     },
     filteredExpenses() {
       if (this.activeFilter === "all") return this.enrichedExpenses;
