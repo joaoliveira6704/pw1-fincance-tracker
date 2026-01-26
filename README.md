@@ -193,6 +193,16 @@ Ensure you have the following installed:
 
    Navigate to `http://localhost:5173` and start exploring!
 
+Admin accounts:
+- username: joao
+- password: joao
+
+- username: admin
+- password: admin
+
+Non-Admin Accounts:
+- username: miguel
+- password: miguel
 ---
 
 ## 📜 Available Scripts

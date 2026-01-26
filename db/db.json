@@ -39,7 +39,7 @@
       "isAdmin": true,
       "income": 0,
       "preferences": {
-        "private": false,
+        "private": true,
         "monthlyLimit": 0
       }
     },
