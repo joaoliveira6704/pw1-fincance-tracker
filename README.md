@@ -198,7 +198,7 @@ Admin accounts:
 - password: joao
 
 - username: admin
-- username: admin
+- password: admin
 
 Non-Admin Accounts:
 - username: miguel
