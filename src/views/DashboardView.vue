@@ -89,7 +89,7 @@ export default {
       let balanceTrend = currentBalance > 200;
 
       // Atualizar metrics do Saldo
-      const balanceLabel = balanceTrend ? "Continua!" : "Vamos Melhorar!";
+      const balanceLabel = balanceTrend ? "Bom Trabalho!" : "Vamos Melhorar!";
       this.metrics[0].trend = balanceLabel;
       this.metrics[0].trendUp = balanceTrend;
       this.metrics[0].isGood = balanceTrend;

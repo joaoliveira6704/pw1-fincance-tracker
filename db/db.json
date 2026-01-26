@@ -36,7 +36,7 @@
       "password": "$2b$10$14Ch1X64KYbsC92Qc/ukVeNUtu73PkjaU//3wKdSl6CZyorpqaPh.",
       "email": "admin@stackr.com",
       "createdAt": "2026-01-25",
-      "isAdmin": false,
+      "isAdmin": true,
       "income": 0,
       "preferences": {
         "private": false,
@@ -83,6 +83,21 @@
       "preferences": {
         "private": true,
         "monthlyLimit": 12577
+      }
+    },
+    {
+      "id": "e40c",
+      "firstName": "Teste",
+      "lastName": "teste",
+      "username": "teste123",
+      "password": "$2b$10$g.ljXCoEdUcQCX.8F96Nm.HNxiPHkBJXwvHMaA5wRjuP3xKK2pFuO",
+      "email": "teste@teste.com",
+      "createdAt": "2026-01-26",
+      "isAdmin": false,
+      "income": 0,
+      "preferences": {
+        "private": false,
+        "monthlyLimit": 0
       }
     }
   ],
@@ -395,7 +410,7 @@
     {
       "id": "d0ac",
       "userId": null,
-      "token": "e1382b27-c541-4fce-a6f3-ab11b7b2cf49"
+      "token": "b78f3d60-9246-4a29-bd7e-34adcf4f843f"
     },
     {
       "id": "4d6e",

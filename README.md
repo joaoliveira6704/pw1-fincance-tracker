@@ -344,6 +344,15 @@ This intelligent assistant enhances user onboarding and reduces the learning cur
 
 ---
 
+## Gamification
+
+- **Unique Profile Avatar:** Unique profile avatar based on your username, the github style
+- **Custom Wallet Colors:** Customize your wallets with any color
+- **Shared Objectives:** Feeling like saving up with your friends? In Stackr you can
+- **Custom Motivating Quotes:** You get a motivation quote based on your performance
+
+---
+
 ## 🧪 Testing
 
 The project includes comprehensive unit testing to ensure code quality and reliability.

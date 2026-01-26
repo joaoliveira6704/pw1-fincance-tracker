@@ -20,7 +20,7 @@ const BASE_URL = "http://localhost:3000";
 export default {
   data() {
     return {
-      activeTab: "category",
+      activeTab: "users",
       searchQuery: "",
       sortDir: "asc",
       sortKey: "firstName",
