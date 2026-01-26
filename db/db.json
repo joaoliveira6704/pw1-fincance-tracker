@@ -36,10 +36,10 @@
       "password": "$2b$10$14Ch1X64KYbsC92Qc/ukVeNUtu73PkjaU//3wKdSl6CZyorpqaPh.",
       "email": "admin@stackr.com",
       "createdAt": "2026-01-25",
-      "isAdmin": false,
+      "isAdmin": true,
       "income": 0,
       "preferences": {
-        "private": false,
+        "private": true,
         "monthlyLimit": 0
       }
     },
